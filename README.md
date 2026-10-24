@@ -1,7 +1,7 @@
-# NativeGeniSpi
+# QcomGeniSpi
 
-GENI SPI controller driver. Provides the SPI bus used by board peripherals.
+Qualcomm GENI SPI controller operations.
 
-Current state: built into the kernel.
+built into the kernel.
 
-Linked into XNU by `unixnu build kernel`.
+Build and interface details: [documentation](https://unixnu.com/drivers/qcom-geni-spi). Component sources and dependencies: [catalog](https://unixnu.com/reference/components).
