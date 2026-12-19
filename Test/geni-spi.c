@@ -257,7 +257,7 @@ int main(void) {
         make(&m, &s); m.if_disable = 1; s.use_dma = 1;
         CHECK(geni_spi_init(&s) == GENI_ERR_PARAM);                        // buffers required
         make(&m, &s); m.if_disable = 1; s.use_dma = 1;
-        s.dma = (struct geni_dma){0, clean, clean_inval, inval, dtx, drx, (uint64_t)(uintptr_t)dtx, (uint64_t)(uintptr_t)drx, sizeof dtx};
+        s.dma = (struct geni_dma){0, clean, clean_inval, inval, dtx, drx, (uint64_t)(uintptr_t)dtx, (uint64_t)(uintptr_t)drx, sizeof dtx, NULL};
         CHECK(geni_spi_init(&s) == 0);
         CHECK(m.reg[SE_GENI_DMA_MODE_EN / 4] == 1);
         CHECK((m.reg[SE_GENI_M_IRQ_EN / 4] & (GENI_M_CMD_DONE | GENI_M_TX_FIFO_WATERMARK | GENI_M_RX_FIFO_WATERMARK | GENI_M_RX_FIFO_LAST)) == 0);

@@ -204,6 +204,9 @@ struct geni_spi {
         uint8_t *tx_virt, *rx_virt;
         uint64_t tx_phys, rx_phys;
         size_t size;
+        // Wait for a level interrupt without clearing its status. The first wait
+        // sets the deadline for this transfer. Return nonzero on timeout.
+        int (*wait_irq)(void *ctx, size_t len, int first);
     } dma;
     int allow_fifo_disabled;            // try FIFO mode even when FIFO_IF_DISABLE is set (the Linux fallback when no GPI channel exists)
 };
